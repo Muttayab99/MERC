@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Future Wallet · Financial Projection Engine</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>◈</text></svg>" />
+    <!-- React 18 UMD -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Babel standalone for JSX transpilation -->
+    <script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+    <style>
+        html,
+        body,
+        #root {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: #0b0b10;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel" data-presets="react">
+        // ── Shim: expose React hooks as top-level vars (replaces ES import) ──
+        const { useState, useEffect, useCallback, useRef } = React;
+    </script>
+
+    <!-- Load the FutureWallet component (served by Flask at /FutureWallet.jsx) -->
+    <script type="text/babel" data-presets="react" src="/FutureWallet.jsx"></script>
+
+    <script type="text/babel" data-presets="react">
+        // ── Mount ──
+        const root = ReactDOM.createRoot(document.getElementById("root"));
+        root.render(React.createElement(FutureWallet));
+    </script>
+</body>
+
+</html>
